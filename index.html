@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>1112962 -HW09</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>OX 棋（Tic-Tac-Toe）</h1>
+        <p class="sub">User：X（先手）｜Computer：O（後手）｜Unbeatable：minimax</p>
+      </div>
+
+      <div class="controls">
+        <div class="row">
+          <label class="label">難度</label>
+          <select id="difficulty">
+            <option value="easy">Easy（隨機）</option>
+            <option value="normal" selected>Normal（基本智慧+一點強化）</option>
+            <option value="unbeatable">Unbeatable（minimax 不敗）</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <button id="btnNew" class="btn">新局</button>
+          <button id="btnToggleTheme" class="btn ghost" title="切換深色模式">🌙/☀️</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="status" id="status">輪到你：請下 X</div>
+
+      <div class="board" id="board" role="grid" aria-label="Tic Tac Toe Board">
+        <!-- 9 cells via JS -->
+      </div>
+
+      <div class="hint" id="hint">
+        提示：Normal/Unbeatable 會優先「能贏先贏、要輸先擋」，Unbeatable 最終用 minimax 保證不敗。
+      </div>
+
+      <div class="score">
+        <div class="card">
+          <div class="k">X 勝</div><div class="v" id="sx">0</div>
+        </div>
+        <div class="card">
+          <div class="k">O 勝</div><div class="v" id="so">0</div>
+        </div>
+        <div class="card">
+          <div class="k">平手</div><div class="v" id="sd">0</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>HW09｜minimax + alpha-beta pruning｜支援手機/桌機</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
